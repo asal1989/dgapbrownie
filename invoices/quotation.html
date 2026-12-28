@@ -13,7 +13,8 @@
   .brand > div { flex:1; min-width:0; }
   .brand input { font-size:.85rem; text-overflow:ellipsis; }
   .meta { width:220px; flex:none; }
-  .meta .label { text-align:right; }
+  .meta .label { text-align:right; margin-top:6px; }
+  .meta input { text-align:right; }
   .logo { width:96px; height:96px; border-radius:8px; flex:none; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
   h1 { margin:0; color:#4b2e22; font-size:1.6rem; }
   .title { font-size:2rem; letter-spacing:.15em; color:#c07a3f; text-align:right; }
@@ -58,8 +59,8 @@
     <div class="meta">
       <div class="title">QUOTATION</div>
       <div class="label">Quotation No.</div><input id="invno" value="DGAP-Q-001" style="text-align:right">
-      <div class="label">Date</div><input id="date" type="date" style="text-align:right">
-      <div class="label">Valid until</div><input id="valid" type="date" style="text-align:right">
+      <div class="label">Date</div><input id="date" type="text" style="text-align:right">
+      <div class="label">Valid until</div><input id="valid" type="text" style="text-align:right">
     </div>
   </header>
 
@@ -118,8 +119,9 @@
 <script>
   const $ = id => document.getElementById(id);
   const f = n => n.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  $("date").valueAsDate = new Date();
-  const v = new Date(); v.setDate(v.getDate() + 15); $("valid").valueAsDate = v;
+  const d2 = d => String(d.getDate()).padStart(2,"0") + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + d.getFullYear();
+  $("date").value = d2(new Date());
+  const v = new Date(); v.setDate(v.getDate() + 15); $("valid").value = d2(v);
   function calc() {
     const qty = +$("qty").value || 0, rate = +$("rate").value || 0;
     const sub = qty * rate, gst = sub * (+$("gst").value || 0) / 100, ship = +$("ship").value || 0;
