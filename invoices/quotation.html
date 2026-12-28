@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quotation - DGAP Brownie Delight</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; background:#f3ece4; font-family:system-ui, sans-serif; color:#2b1b14; line-height:1.4; }
+  .sheet { max-width:800px; margin:16px auto; background:#fff; padding:32px; box-shadow:0 2px 10px #0002; }
+  header { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; border-bottom:3px solid #1f5c3a; padding-bottom:16px; }
+  .brand { display:flex; gap:14px; align-items:center; }
+  .logo { width:96px; height:96px; border-radius:8px; flex:none; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+  h1 { margin:0; color:#4b2e22; font-size:1.6rem; }
+  .title { font-size:2rem; letter-spacing:.15em; color:#c07a3f; text-align:right; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin:20px 0; }
+  .label { font-size:.75rem; text-transform:uppercase; letter-spacing:.1em; color:#8a6a55; }
+  input { font:inherit; border:1px dashed #c9b8a8; border-radius:4px; padding:3px 6px; background:#fffaf3; width:100%; }
+  .grid input { margin-bottom:4px; }
+  table { width:100%; border-collapse:collapse; margin-top:8px; }
+  th { background:#1f5c3a; print-color-adjust:exact; -webkit-print-color-adjust:exact; color:#fff; text-align:left; padding:8px; font-size:.85rem; }
+  td { padding:8px; border-bottom:1px solid #e3d5c6; }
+  td.num, th.num { text-align:right; }
+  td input.n { text-align:right; width:90px; }
+  .totals { margin-left:auto; width:280px; margin-top:16px; }
+  .totals div { display:flex; justify-content:space-between; align-items:center; padding:4px 0; }
+  .totals .grand { border-top:2px solid #4b2e22; font-weight:700; font-size:1.15rem; margin-top:4px; padding-top:8px; }
+  .words { margin-top:16px; font-style:italic; }
+  .terms { margin-top:20px; font-size:.85rem; color:#6b5548; }
+  .terms ul { margin:4px 0 0; padding-left:18px; }
+  footer { margin-top:32px; display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; font-size:.85rem; color:#6b5548; }
+  .bar { max-width:800px; margin:16px auto 0; padding:0 16px; }
+  button { background:#c07a3f; color:#fff; border:0; border-radius:6px; padding:8px 16px; font:inherit; cursor:pointer; }
+  @media print { body { background:#fff; } .sheet { box-shadow:none; margin:0; } .bar { display:none; } input { border:0; background:none; } }
+  @media (max-width:600px) { .grid { grid-template-columns:1fr; } .sheet { padding:16px; } }
+</style>
+</head>
+<body>
+<div class="bar"><button onclick="window.print()">Print / Save as PDF</button> <small>Fill the dashed boxes (price, buyer, GST, etc.); totals update automatically.</small></div>
+<div class="sheet">
+  <header>
+    <div class="brand">
+      <img src="logo.png" alt="DGAP Brownie Delight logo" class="logo">
+      <div>
+      <h1>DGAP Brownie Delight</h1>
+      <input value="[Your address, city, PIN]" aria-label="Seller address">
+      <input value="[Phone / Email]" aria-label="Seller contact">
+      <input value="GSTIN / FSSAI: [if applicable]" aria-label="Seller registration">
+      </div>
+    </div>
+    <div>
+      <div class="title">QUOTATION</div>
+      <div class="label">Quotation No.</div><input id="invno" value="DGAP-Q-001" style="text-align:right">
+      <div class="label">Date</div><input id="date" type="date" style="text-align:right">
+      <div class="label">Valid until</div><input id="valid" type="date" style="text-align:right">
+    </div>
+  </header>
+
+  <div class="grid">
+    <div>
+      <div class="label">Quotation for</div>
+      <input value="[Company name]" aria-label="Company name">
+      <input value="[Company address]" aria-label="Company address">
+      <input value="GSTIN: [if applicable]" aria-label="Company GSTIN">
+    </div>
+    <div>
+      <div class="label">Payment terms</div>
+      <input value="50% advance, balance on delivery" aria-label="Payment terms">
+      <div class="label">Delivery</div>
+      <input value="[Delivery date / address]" aria-label="Delivery">
+      <div class="label">Lead time</div>
+      <input value="Freshly baked; 2 days notice" aria-label="Lead time">
+    </div>
+  </div>
+
+  <table>
+    <thead><tr><th>#</th><th>Description</th><th class="num">Pack size</th><th class="num">Qty (packs)</th><th class="num">Rate / pack (₹)</th><th class="num">Amount (₹)</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>Brownies - Assorted</td>
+        <td class="num">0.5 kg</td>
+        <td class="num"><input class="n" id="qty" type="number" min="0" value="16"></td>
+        <td class="num"><input class="n" id="rate" type="number" min="0" step="0.01" value="500"></td>
+        <td class="num" id="amt">0.00</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="words">Total weight: <span id="kg">8</span> kg (<span id="q2">16</span> &times; 0.5 kg)</div>
+
+  <div class="totals">
+    <div><span>Subtotal</span><span id="sub">0.00</span></div>
+    <div><span>GST % <input class="n" id="gst" type="number" min="0" step="0.01" value="0" style="width:60px"></span><span id="gstamt">0.00</span></div>
+    <div><span>Delivery (₹) <input class="n" id="ship" type="number" min="0" step="0.01" value="0" style="width:80px"></span><span id="shipamt">0.00</span></div>
+    <div class="grand"><span>Total (₹)</span><span id="total">0.00</span></div>
+  </div>
+
+  <div class="terms"><strong>Terms</strong><ul>
+    <li>This quotation is valid until the date shown above.</li>
+    <li>Prices are per 0.5 kg pack; GST and delivery as shown.</li>
+    <li>Order is confirmed on receipt of the advance payment.</li>
+  </ul></div>
+
+  <footer>
+    <div>Payment details: <input value="[UPI ID / Bank account & IFSC]" aria-label="Payment details"></div>
+    <div>We look forward to serving you.<br>For DGAP Brownie Delight</div>
+  </footer>
+</div>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const f = n => n.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  $("date").valueAsDate = new Date();
+  const v = new Date(); v.setDate(v.getDate() + 15); $("valid").valueAsDate = v;
+  function calc() {
+    const qty = +$("qty").value || 0, rate = +$("rate").value || 0;
+    const sub = qty * rate, gst = sub * (+$("gst").value || 0) / 100, ship = +$("ship").value || 0;
+    $("amt").textContent = f(sub); $("sub").textContent = f(sub);
+    $("gstamt").textContent = f(gst); $("shipamt").textContent = f(ship);
+    $("total").textContent = f(sub + gst + ship);
+    $("kg").textContent = qty * 0.5; $("q2").textContent = qty;
+  }
+  document.querySelectorAll("input.n").forEach(i => i.addEventListener("input", calc));
+  calc();
+</script>
+</body>
+</html>
